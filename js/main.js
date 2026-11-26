@@ -314,6 +314,13 @@ function applyLang(lang) {
     }
   });
 
+  // Language-specific downloads (e.g. the catalogue PDF): EN → English file, SQ → Albanian file
+  document.querySelectorAll('[data-href-en][data-href-sq]').forEach(el => {
+    const href = lang === 'sq' ? el.dataset.hrefSq : el.dataset.hrefEn;
+    el.setAttribute('href', href);
+    if (el.hasAttribute('download')) el.setAttribute('download', href.split('/').pop());
+  });
+
   syncInternalLinks(lang);
   buildMarquee();
   // Re-label finished counters (e.g. "10 days" → "10 ditë")
